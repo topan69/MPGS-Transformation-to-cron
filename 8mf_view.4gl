@@ -1,5 +1,5 @@
 #------------------------------------------------------------------------------
-# 8MF_VIEW.4gl - MPGS Cash Book Report Viewer (File + more)
+# 8mf_view.4gl - MPGS Cash Book Report Viewer (File + more)
 # Uses the original REPORT laporan() with individual parameters.
 # Writes a file in the current directory, displays with "more".
 # Filename: 8mf_view_YYYYMMDD_HHMMSS.rpt
@@ -52,7 +52,7 @@ MAIN
     LET cmpy = "SA"
     LET whom = "ujang"
     
-    OPEN WINDOW w_view AT 6,3 WITH FORM "8mf_view"
+    OPEN WINDOW w_view AT 6,3 WITH FORM "8M_view"
         ATTRIBUTE (BORDER, MESSAGE LINE FIRST)
     
     LET date_from = NULL

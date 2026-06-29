@@ -1,5 +1,5 @@
 #------------------------------------------------------------------------------
-# 8MF_BATCH.4gl - Automated MPGS Cash Book Update
+# 8MF_batch.4gl - Automated MPGS Cash Book Update
 # Compatible with Informix 4GL (7.50, 14.10)
 # No interactive elements. Date = TODAY. Skips RMS if no data.
 #------------------------------------------------------------------------------
