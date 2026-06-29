@@ -1,0 +1,17 @@
+include ../winds/winds.mk4
+include ../main/ITMHEAD.mk4
+
+P=../prog
+W=../winds
+
+U=../winds/secufunc.4go
+R=../winds/rmsfunc.4go 
+L=../winds/lockfunc.4go 
+
+
+$P/8ML.4gi : $P/ITMHEAD.4go $U $R $L $W/conv_rate.4go $W/jourintf.4go $P/8ML.4go
+	cat $P/ITMHEAD.4go $U $R $L $W/conv_rate.4go $W/jourintf.4go $P/8ML.4go > $P/8ML.4gi
+
+$P/8ML.4go : 8ML.4gl
+	fglpc -a -p $P 8ML.4gl
+

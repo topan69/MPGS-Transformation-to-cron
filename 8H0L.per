@@ -1,0 +1,28 @@
+database sisdb
+screen size 24 by 80
+{
+
+
+          	                                                      8H0L 
+----------------------------------------------------------------------------
+
+
+        	Tarikh Proses Resit Dari   :[f01       ] 
+                Tarikh Proses Resit Hingga :[f02       ]
+
+
+
+
+
+}
+end
+tables
+bilhead
+attributes
+f01= formonly.date_from type date,format = "dd/mm/yyyy",
+     comments = "Masukkan Tarikh Resit Dari ";
+f02= formonly.date_to type date, format = "dd/mm/yyyy",
+     comments = "Masukkan Tarikh Resit Hingga";
+end
+instructions
+delimiters " "

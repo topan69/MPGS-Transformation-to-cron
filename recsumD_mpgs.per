@@ -1,0 +1,37 @@
+database sisdb
+screen size 24 by 80
+{
+cmpy_code           [f000]
+kmpid               [a0]
+cost_center         [f001   ]
+jour_code           [a1 ]
+jour_num            [f002       ]
+tran_ref            [f003                                    ]
+tran_date           [f004      ]
+year_num            [f005  ]
+period_num          [f006  ]
+acct_code           [f007              ]
+desc_text           [f008                          ]
+debit_amt           [f009             ]
+credit_amt          [f010             ]
+bil_no              [f011         ]
+}
+end
+tables
+recsumdtl21_mpgs
+attributes
+f000 = recsumdtl21_mpgs.cmpy_code;
+a0 = recsumdtl21_mpgs.kmpid;
+f001 = recsumdtl21_mpgs.cost_center;
+a1 = recsumdtl21_mpgs.jour_code;
+f002 = recsumdtl21_mpgs.jour_num;
+f003 = recsumdtl21_mpgs.tran_ref;
+f004 = recsumdtl21_mpgs.tran_date;
+f005 = recsumdtl21_mpgs.year_num;
+f006 = recsumdtl21_mpgs.period_num;
+f007 = recsumdtl21_mpgs.acct_code;
+f008 = recsumdtl21_mpgs.desc_text;
+f009 = recsumdtl21_mpgs.debit_amt;
+f010 = recsumdtl21_mpgs.credit_amt;
+f011 = recsumdtl21_mpgs.bil_no;
+end

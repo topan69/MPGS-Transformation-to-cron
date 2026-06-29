@@ -1,0 +1,12 @@
+.agents/
+.codex/
+
+# Informix 4GL build outputs
+*.4gi
+*.4go
+*.frm
+
+# Generated reports and logs
+*.rpt
+*.log
+*.err

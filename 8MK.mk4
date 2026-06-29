@@ -1,0 +1,13 @@
+include ../winds/winds.mk4
+include ../main/ITMHEAD.mk4
+
+P=../prog
+W=../winds
+
+$P/8MK.4gi : $P/8MK.4go $P/ITMHEAD.4go $W/statuswinds.4go $W/lockfunc.4go $W/userwind.4go $W/rmsfunc.4go $W/secufunc.4go
+	cat $P/8MK.4go $P/ITMHEAD.4go $W/statuswinds.4go $W/lockfunc.4go $W/userwind.4go $W/rmsfunc.4go $W/secufunc.4go >  $P/8MK.4gi
+
+$P/8MK.4go : 8MK.4gl
+	fglpc -a -p $P 8MK.4gl
+
+

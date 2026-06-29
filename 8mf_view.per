@@ -1,0 +1,20 @@
+database sisdb
+screen size 24 by 80
+{
+Tarikh Dari    [date_from     ]
+Tarikh Hingga   [date_to      ]
+
+Press ESC to cancel, ENTER to accept.
+}
+end
+
+tables
+bilhead
+
+attributes
+date_from = formonly.date_from type date, format = "dd/mm/yyyy";
+date_to   = formonly.date_to   type date, format = "dd/mm/yyyy";
+end
+
+instructions
+delimiters " "

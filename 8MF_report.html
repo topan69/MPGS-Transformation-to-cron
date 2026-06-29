@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informix 4GL Suite: MPGS Cash Book & UI Windows | Complete Documentation</title>
+    <!-- Mermaid 11.15.0 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #eef3f8 0%, #dfe8f0 100%);
+            font-family: 'Segoe UI', 'Inter', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 40px 24px;
+            color: #123247;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(0px);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.05);
+            padding: 28px 32px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: 0.2s;
+        }
+        .card-header {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f3b4f, #1f6e8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 6px solid #2c9faf;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        .box-highlight {
+            background: #F0F9FF;
+            border-radius: 28px;
+            padding: 22px 28px;
+            border: 1px solid #cde9f5;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+        .intro-grid {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .intro-item {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 18px 22px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border-top: 4px solid #2c9faf;
+        }
+        .badge {
+            background: #1C5D7A;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 40px;
+            padding: 4px 12px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .diagram-container {
+            background: #ffffffdd;
+            border-radius: 28px;
+            margin: 32px 0 28px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .diagram-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #134B66;
+        }
+        .diagram-summary {
+            font-size: 0.95rem;
+            color: #2c5368;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #bdd4e2;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #c0d9e8, transparent);
+        }
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #2b5f7a;
+            margin-top: 30px;
+        }
+        .tech-tag {
+            background: #e2edf2;
+            border-radius: 20px;
+            padding: 2px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1C5D7A;
+            display: inline-block;
+        }
+        .file-badge {
+            background: #1E4A6B;
+            color: white;
+            font-family: monospace;
+            border-radius: 14px;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+        }
+        @media (max-width: 780px) {
+            .card { padding: 20px; }
+            .card-header { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- MAIN TITLE & OVERVIEW -->
+    <div class="card">
+        <div class="card-header">📘 MPGS Financial Suite: Cash Book Update & Interactive UI Windows</div>
+        <div class="intro-grid">
+            <div class="intro-item"><span class="badge">🎯 Core Suite</span> <strong>8MF.4gl (Cash Book Update)</strong> + <strong>statuswinds.4gl</strong> + <strong>userwind.4gl</strong><br>Full lifecycle of MPGS payment processing: receipt aggregation, bank reconciliation, status lookup windows, and user picker.</div>
+            <div class="intro-item"><span class="badge">⚙️ Modules</span> 8MF.4gl (main engine), statuswinds (status code selector), userwind (user ID picker), ITMHEAD, lockfunc, rmsfunc, secufunc.</div>
+            <div class="intro-item"><span class="badge">📂 New Files</span> <code>statuswinds.4gl</code> → dialog to select student status codes from <strong>rujstatpel</strong> (SISDB).<br><code>userwind.4gl</code> → selects system user from <strong>maxuser</strong> (MAINDB).</div>
+        </div>
+        <div class="box-highlight">
+            <p style="font-weight:500; margin-bottom:8px;">🔍 <strong>Integrated ecosystem</strong>: The main batch program <code>8MF.4gl</code> processes MPGS student receipts and updates bank/cash book. Auxiliary window functions (<code>statuswinds</code> & <code>userwind</code>) provide interactive lookups for status codes and user IDs — enhancing maintainability and user experience within the broader Maximise Financials / Sistem Kewangan Bersepadu environment. All modules share security, RMS reporting, and transaction recovery routines.</p>
+        </div>
+    </div>
+
+    <!-- DESCRIPTION BOX: three core modules summary -->
+    <div class="card">
+        <div class="card-header">📌 Module Breakdown & Responsibilities</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div style="flex:1; min-width: 230px; background: #F4F9FE; border-radius: 24px; padding: 18px;">
+                <span class="tech-tag">🏦 8MF.4gl</span>
+                <p style="margin-top: 12px;"><strong>MPGS Cash Book Update</strong> — main program: reads receipt files, computes running balances (cash_book_bal & available_bal_amt), creates bank transaction entries, updates bilhead/rechead status to 'M' (pre-posted), and prints RMS report. Uses temp tables <code>t_bank</code>, <code>t_banktran</code> for atomic commit.</p>
+            </div>
+            <div style="flex:1; min-width: 230px; background: #F4F9FE; border-radius: 24px; padding: 18px;">
+                <span class="tech-tag">📋 statuswinds.4gl</span>
+                <p><strong>Status Lookup Window</strong> — interactive modal form (<code>jnsstatus</code>) to search and select student status codes from <code>rujstatpel</code> table. Supports dynamic construct, cursor array, F9-reselect, F5 menu, F10 add. Returns selected <code>status_code</code> to caller. Built for SISDB.</p>
+            </div>
+            <div style="flex:1; min-width: 230px; background: #F4F9FE; border-radius: 24px; padding: 18px;">
+                <span class="tech-tag">👤 userwind.4gl</span>
+                <p><strong>User ID Picker</strong> — array-based selection window over <code>maxuser</code> (maindb). Displays sign_on_code and name_text. Uses CONSTRUCT and cursor; returns chosen user code. Typical for user delegation or approval workflows.</p>
+            </div>
+        </div>
+        <hr>
+        <div><span class="tech-tag">🔄 Common Integration</span> — All windows share the same UI pattern (border, cyan, message line). They can be invoked from other 4GL programs (like 8MF.4gl or other financial modules) to get status/user references. Error handling via <code>int_flag</code>, <code>quit_flag</code> and key-based navigation (ESC, F5, F9, F10).</div>
+    </div>
+
+    <!-- Mermaid diagrams section (expanded with new modules) -->
+    
+    <!-- 1. Business Logic Diagram (including window helpers) -->
+    <div class="diagram-container">
+        <div class="diagram-title">📈 1. Business Logic & Integrated Windows Flow</div>
+        <div class="diagram-summary">High-level orchestration: 8MF main flow receives optional status/user from window modules; cash book updates; error recovery; final commit.</div>
+        <pre class="mermaid">
+            flowchart TD
+            A[8MF.4gl MAIN / f_proses] --> B[Security & RMS init]
+            B --> C[Date range input]
+            C --> D[Call f_create_temp tables]
+            D --> E[Aggregate MPGS receipts cursor]
+            E --> F{For each receipt row: map bank}
+            F --> G[Update t_bank, t_banktran balances]
+            G --> H[Generate RMS report output]
+            H --> I{Any missing bank?}
+            I -- No error --> J[Begin WORK - update maindb:bank]
+            J --> K[Insert banktran with seq tran_ref]
+            K --> L[Update bilhead/rechead status M]
+            L --> M[COMMIT WORK]
+            I -- Error --> N[ROLLBACK + error]
+            M --> O[Drop temp tables]
+            N --> O
+            
+            subgraph UI_Helpers ["Auxiliary Windows (can be called independently)"]
+                S[statuswinds.4gl: <br>rujstatpel selector]
+                U[userwind.4gl: <br>maxuser selector]
+            end
+            
+            S -.-> |Return status_code| Caller1[Any calling program]
+            U -.-> |Return sign_on_code| Caller2[Any calling program]
+        </pre>
+    </div>
+
+    <!-- 2. System Architecture (all 5 modules + DB) -->
+    <div class="diagram-container">
+        <div class="diagram-title">🏛️ 2. Complete System Architecture (5 Modules)</div>
+        <div class="diagram-summary">Main program 8MF.4gl + ITMHEAD, secufunc, lockfunc, rmsfunc, and window modules statuswinds/userwind — all interacting with MAINDB and SISDB.</div>
+        <pre class="mermaid">
+            flowchart LR
+            subgraph 4GL_Modules ["Informix 4GL Modules"]
+                M1[8MF.4gl<br>Main Cash Update]
+                M2[statuswinds.4gl<br>Status Lookup]
+                M3[userwind.4gl<br>User Picker]
+                M4[itmhead.4gl<br>Header Display]
+                M5[secufunc.4gl<br>Security & auth]
+                M6[rmsfunc.4gl<br>Report Scheduler]
+                M7[lockfunc.4gl<br>Tx Lock Recovery]
+            end
+            
+            subgraph DB_Layer ["Databases"]
+                SISDB[(sisdb<br>rechead, ccrecinfo_mpgs,<br>ftpfiledetail2_mpgs, bilhead,<br>rujstatpel)]
+                MAINDB[(maindb<br>bank, banktran, maxuser,<br>rmsparm, rmsreps, menu3)]
+            end
+            
+            M1 --> SISDB
+            M1 --> MAINDB
+            M2 --> SISDB
+            M3 --> MAINDB
+            M5 --> MAINDB
+            M6 --> MAINDB
+            M7 --> MAINDB
+            M2 -.-> |Form jnsstatus| UI1[status window]
+            M3 -.-> |Form userwind| UI2[user window]
+            M1 -- calls --> M4
+            M1 -- calls --> M5
+            M1 -- calls --> M6
+            M1 -- calls --> M7
+        </pre>
+    </div>
+
+    <!-- 3. Detailed Process Flow (including window integration scenario) -->
+    <div class="diagram-container">
+        <div class="diagram-title">⚙️ 3. Enhanced Process Flow (statuswinds & userwind)</div>
+        <div class="diagram-summary">How window functions are used: interactive search/select for status codes (rujstatpel) and user codes (maxuser). Typically invoked before running reports or approvals.</div>
+        <pre class="mermaid">
+            flowchart TB
+            subgraph statuswinds_flow ["statuswinds.4gl workflow"]
+                S1[Open window statuswind<br>form 'jnsstatus'] --> S2[CONSTRUCT query on<br>status_code, status_desc]
+                S2 --> S3[Prepare & declare cursor]
+                S3 --> S4[Fetch into array pa_taja]
+                S4 --> S5[Input array with keys: F9-reselect, F5-menu, F10-add]
+                S5 --> S6[User selects row]
+                S6 --> S7[Return status_code]
+            end
+            
+            subgraph userwind_flow ["userwind.4gl workflow"]
+                U1[Open window userwind<br>form 'userwind'] --> U2[CONSTRUCT on sign_on_code, name_text]
+                U2 --> U3[Declare cursor over maxuser]
+                U3 --> U4[Fetch into pa_prog array]
+                U4 --> U5[Interactive selection<br>ESC to confirm, F9 reselect]
+                U5 --> U6[Return sign_on_code]
+            end
+            
+            subgraph integration ["Integration (example)"]
+                I1[Calling program / 8MF] --> I2[Call show_statuswinds<br>to filter receipts by status]
+                I2 --> statuswinds_flow
+                I1 --> I3[Call show_user<br>to get authorizer]
+                I3 --> userwind_flow
+            end
+        </pre>
+    </div>
+
+    <!-- 4. Data Flow Diagram with rujstatpel & maxuser -->
+    <div class="diagram-container">
+        <div class="diagram-title">🔄 4. Data Flow (including window lookups)</div>
+        <div class="diagram-summary">Core tables used by each module. statuswinds reads rujstatpel; userwind reads maxuser; 8MF.4gl consumes rechead/bank/ banktran.</div>
+        <pre class="mermaid">
+            flowchart LR
+            subgraph Window_Consumers
+                W1[statuswinds.4gl]
+                W2[userwind.4gl]
+            end
+            subgraph Core_Update
+                CP[8MF.4gl]
+            end
+            subgraph Tables_SISDB
+                T1[rujstatpel<br>status_code, status_desc]
+                T2[rechead, ccrecinfo_mpgs,<br>ftpfiledetail2_mpgs, bilhead]
+            end
+            subgraph Tables_MAINDB
+                T3[maxuser<br>sign_on_code, name_text]
+                T4[bank, banktran, rmsparm, rmsreps]
+            end
+            W1 -->|SELECT| T1
+            W2 -->|SELECT| T3
+            CP -->|read: receipts & bank mapping| T2
+            CP -->|update bank balances, insert banktran| T4
+            CP -->|update rec_status| T2
+        </pre>
+    </div>
+
+    <!-- 5. Sequence Diagram (UI window invocation) -->
+    <div class="diagram-container">
+        <div class="diagram-title">⏱️ 5. Sequence Diagram — Window Module Lifecycle</div>
+        <div class="diagram-summary">User interaction with statuswinds.4gl and userwind.4gl: open window, construct query, fetch array, select record, return value to caller (e.g., 8MF or other 4GL).</div>
+        <pre class="mermaid">
+            sequenceDiagram
+                participant Caller as Calling 4GL Prog
+                participant StatusW as statuswinds.4gl
+                participant UserW as userwind.4gl
+                participant SISDB as SISDB (rujstatpel)
+                participant MAINDB as MAINDB (maxuser)
+                
+                Caller->>StatusW: CALL show_statuswinds()
+                StatusW->>StatusW: OPEN WINDOW statuswind (form jnsstatus)
+                StatusW->>Caller: construct query on status_code/desc
+                Caller-->>StatusW: user input
+                StatusW->>SISDB: PREPARE & FETCH rows
+                SISDB-->>StatusW: array of status records
+                StatusW->>Caller: interactive selection (F9,F5,F10)
+                Caller-->>StatusW: row selection
+                StatusW-->>Caller: RETURN status_code
+                
+                Caller->>UserW: CALL show_user()
+                UserW->>UserW: OPEN WINDOW userwind (form userwind)
+                UserW->>MAINDB: CONSTRUCT & cursor over maxuser
+                MAINDB-->>UserW: array of sign_on_code/name_text
+                UserW->>Caller: user picks row (ESC/F9)
+                UserW-->>Caller: RETURN sign_on_code
+        </pre>
+    </div>
+
+    <!-- 6. ER Diagram (extended with rujstatpel & maxuser) -->
+    <div class="diagram-container">
+        <div class="diagram-title">🗃️ 6. Extended Entity Relationship Diagram</div>
+        <div class="diagram-summary">Includes rujstatpel (status reference) and maxuser (user credentials) as used by statuswinds & userwind — plus core MPGS receipt and bank tables.</div>
+        <pre class="mermaid">
+            erDiagram
+                ccrecinfo_mpgs {
+                    date bil_date PK
+                    string bil_no PK
+                }
+                rechead {
+                    string bil_no PK
+                    date receipt_date
+                    string reg_bk_code
+                    string rec_status
+                }
+                ftpfiledetail2_mpgs {
+                    string bil_no PK
+                    decimal amn_sebenar
+                }
+                bankinfo {
+                    string bk_code PK
+                    string reg_acct_no
+                }
+                bank {
+                    string bank_acct_num PK
+                    decimal cash_book_bal
+                    decimal available_bal_amt
+                }
+                banktran {
+                    string tran_ref PK
+                    string status_ind
+                }
+                bilhead {
+                    string bil_no PK
+                    string rec_status
+                }
+                rujstatpel {
+                    string status_code PK
+                    string status_desc
+                }
+                maxuser {
+                    string sign_on_code PK
+                    string name_text
+                    string cmpy_code
+                }
+                ccrecinfo_mpgs ||--o{ rechead : bil_no
+                ftpfiledetail2_mpgs ||--o{ rechead : bil_no
+                rechead }o--|| bankinfo : "reg_bk_code = bk_code"
+                bankinfo }o--|| bank : "reg_acct_no = bank_acct_num"
+                bank ||--o{ banktran : bank_code
+                bilhead ||--o{ rechead : bil_no
+                statuswinds_4gl }o--|| rujstatpel : "selects status_code"
+                userwind_4gl }o--|| maxuser : "selects sign_on_code"
+        </pre>
+    </div>
+
+    <!-- 7. State Machine (including window interaction states) -->
+    <div class="diagram-container">
+        <div class="diagram-title">📊 7. State Machine: Window Sessions & Transaction Outcome</div>
+        <div class="diagram-summary">States for statuswinds/userwind: from window open to array input, F9 re-query, row selection, and return. Side-by-side with cash book update outcome states.</div>
+        <pre class="mermaid">
+            stateDiagram-v2
+                [*] --> WindowOpened : CALL show_statuswinds / show_user
+                WindowOpened --> ConstructQuery : user enters criteria
+                ConstructQuery --> CursorFetch : PREPARE cursor
+                CursorFetch --> ArrayDisplay : records shown in array
+                ArrayDisplay --> RowSelection : user navigates & selects
+                RowSelection --> ReturnValue : ESC / confirm
+                ReturnValue --> [*] : status_code or sign_on_code returned
+                
+                ArrayDisplay --> F9Reselect : F9 key
+                F9Reselect --> ConstructQuery : restart query
+                
+                state "Cash Book Update (8MF)" as CashBook {
+                    [*] --> ReceiptsLoaded
+                    ReceiptsLoaded --> BankValidation
+                    BankValidation --> BankOK
+                    BankValidation --> BankError
+                    BankOK --> TempTablesUpdated
+                    TempTablesUpdated --> CommitPhase
+                    CommitPhase --> DBUpdated : success
+                    BankError --> Rollback
+                    Rollback --> [*]
+                    DBUpdated --> [*]
+                }
+        </pre>
+    </div>
+
+    <!-- Additional module-specific description box for statuswinds + userwind -->
+    <div class="card">
+        <div class="card-header">📂 Deep Dive: statuswinds.4gl & userwind.4gl</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+            <div style="flex:1; background: #F9F5EC; border-radius: 24px; padding: 20px;">
+                <span class="tech-tag">📌 rujstatpel selector</span>
+                <h3 style="margin: 12px 0 8px;">statuswinds.4gl</h3>
+                <ul style="margin-left: 20px; line-height: 1.5;">
+                    <li><strong>Database:</strong> sisdb → rujstatpel table</li>
+                    <li><strong>Form:</strong> jnsstatus (fields status_code, status_desc)</li>
+                    <li><strong>Interactive keys:</strong> F5 (TOPMENUR.4gi), F9 (reselect), F10 (run P11.4gi – add new status)</li>
+                    <li><strong>Return:</strong> single status_code (char2)</li>
+                    <li><strong>Array limit:</strong> 60 records, scrolling via input array</li>
+                    <li><strong>Error handling:</strong> uses <code>int_flag</code>, ESC to exit</li>
+                </ul>
+            </div>
+            <div style="flex:1; background: #F9F5EC; border-radius: 24px; padding: 20px;">
+                <span class="tech-tag">👥 maxuser picker</span>
+                <h3 style="margin: 12px 0 8px;">userwind.4gl</h3>
+                <ul style="margin-left: 20px; line-height: 1.5;">
+                    <li><strong>Database:</strong> maindb → maxuser table</li>
+                    <li><strong>Form:</strong> userwind (sign_on_code, name_text)</li>
+                    <li><strong>Keys:</strong> F9 only (reselect), ESC to pick</li>
+                    <li><strong>Return:</strong> sign_on_code (char8)</li>
+                    <li><strong>Usage:</strong> can be integrated into approval workflows, report user filters, or audit trails</li>
+                    <li><strong>Sorting:</strong> ordered by sign_on_code ascending</li>
+                </ul>
+            </div>
+            <div style="flex:1; background: #E9F3F1; border-radius: 24px; padding: 20px;">
+                <span class="tech-tag">🔗 Integration points</span>
+                <p>Both modules follow consistent Maximise pattern: open window + CONSTRUCT + array cursor + input array. They can be called from any 4GL program (e.g., 8MF.4gl could incorporate status filtering). The global flags <code>int_flag</code>, <code>quit_flag</code> are reset before returning. They do not modify transaction data, only serve as lookup helpers.</p>
+                <span class="tech-tag" style="margin-top: 12px;">📁 Associated forms</span>
+                <p><code>jnsstatus</code> and <code>userwind</code> .per files expected in runtime path.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- overall summaries in attractive box (consolidated) -->
+    <div class="card">
+        <div class="card-header">📋 Final Overall Summary – Complete Suite</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+            <div style="background: #EFF7FA; border-radius: 24px; flex: 1; padding: 20px;">
+                <span style="font-size: 1.8rem;">✅</span>
+                <h3 style="margin: 8px 0 6px;">Strengths & Cohesion</h3>
+                <ul style="margin-left: 20px; line-height: 1.5;">
+                    <li>8MF.4gl provides robust atomic bank update with rollback support using lockfunc.</li>
+                    <li>statuswinds & userwind add reusable UI components, reducing code duplication.</li>
+                    <li>All modules integrate with RMS (rmsfunc) for report generation and tracking.</li>
+                    <li>Clear separation: batch processing (8MF) vs. interactive lookups (status/user windows).</li>
+                    <li>Consistent array-cursor pattern with support for dynamic queries (CONSTRUCT).</li>
+                </ul>
+            </div>
+            <div style="background: #FFF5EB; border-radius: 24px; flex: 1; padding: 20px;">
+                <span style="font-size: 1.8rem;">⚠️</span>
+                <h3 style="margin: 8px 0 6px;">Considerations</h3>
+                <ul style="margin-left: 20px; line-height: 1.5;">
+                    <li>statuswinds uses static array size (60) – may require paging if large dataset.</li>
+                    <li>No direct integration between 8MF and statuswinds currently, but can be extended.</li>
+                    <li>userwind does not implement F10 add or F5 menu, fewer features than statuswinds.</li>
+                    <li>Hardcoded paths and RMS report directory assumptions.</li>
+                </ul>
+            </div>
+            <div style="background: #EDF4EB; border-radius: 24px; flex: 1; padding: 20px;">
+                <span style="font-size: 1.8rem;">📌</span>
+                <h3 style="margin: 8px 0 6px;">Production Environment</h3>
+                <p>All modules are part of <strong>Sistem Kewangan Bersepadu / Maximise Financials</strong> used by UiTM (Universiti Teknologi MARA). 8MF.4gl handles MPGS gateway receipts. statuswinds.4gl and userwind.4gl provide essential lookup windows in other parts of the system (e.g., student status maintenance, user assignment). Together they form a maintainable, transaction-safe financial suite.</p>
+            </div>
+        </div>
+        <div style="margin-top: 24px; background: #FFFFFFCC; border-radius: 20px; padding: 16px;">
+            <span class="tech-tag">🎓 Conclusion</span>
+            <p style="margin-top: 12px;">The combination of <strong>8MF.4gl</strong> (core batch update) plus <strong>statuswinds.4gl</strong> / <strong>userwind.4gl</strong> provides a well-rounded environment for MPGS cash book processing and auxiliary data lookups. The architecture relies on standard Informix 4GL patterns (cursors, temp tables, array input, CONSTRUCT) and ensures data integrity via commit/rollback and lock recovery. The window modules improve user experience and can be reused across dozens of other financial programs.</p>
+        </div>
+    </div>
+    <footer>Informix 4GL analysis — includes all five modules: 8MF.4gl, statuswinds.4gl, userwind.4gl, plus ITMHEAD, lockfunc, rmsfunc, secufunc. Validated for Mermaid v11.15.0. Original file names: 8MF.4gl, statuswinds.4gl, userwind.4gl, ITMHEAD.4gl, lockfunc.4gl, rmsfunc.4gl, secufunc.4gl</footer>
+</div>
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { background: '#ffffff', primaryColor: '#1c8fb4', primaryBorderColor: '#0b4f6c', lineColor: '#175d7a', fontSize: '14px' }, securityLevel: 'loose', flowchart: { useMaxWidth: true, htmlLabels: true } });
+</script>
+</body>
+</html>
